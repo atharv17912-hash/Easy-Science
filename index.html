@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Science</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#0f172a;color:white;margin:0}
+.page{display:none;padding:20px 20px 90px;min-height:100vh}.active{display:block}
+h1{color:#38bdf8;text-align:center}input,select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:none;font-size:16px}
+button{background:#38bdf8;border:none;padding:13px 18px;border-radius:12px;font-size:16px;width:100%;margin-top:10px;cursor:pointer}
+.card{background:#1e293b;padding:18px;border-radius:16px;margin:14px 0;line-height:1.6}
+.tip{color:#facc15}.nav{position:fixed;bottom:0;left:0;right:0;background:#020617;display:flex}
+.nav div{flex:1;text-align:center;padding:16px;cursor:pointer}
+.msg{background:#1e293b;padding:12px;border-radius:14px;margin:10px 0}.me{background:#0369a1;text-align:right}
+.row{display:flex;gap:8px}.row input{flex:1}.row button{width:auto}
+.opt{background:#334155;color:white;text-align:left}
+</style>
+</head>
+<body>
+
+<div class="page active" id="login">
+<h1>Easy Science</h1>
+<p style="text-align:center">Login se shuru, question pe khatam.</p>
+<div class="card"><h2>Login Karo</h2>
+<input id="name" placeholder="Tumhara naam">
+<select id="cls"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select>
+<button onclick="login()">App Me Ghuso</button></div>
+</div>
+
+<div class="page" id="home">
+<h1 id="hello">Hello!</h1>
+<div class="card" onclick="openTopic('photo')"><h2>Photosynthesis</h2><p>Paudhe khana kaise banate hai?</p></div>
+<div class="card" onclick="openTopic('light')"><h2>Light</h2><p>Sheeshe me chehra kyun dikhta hai?</p></div>
+<div class="card" onclick="openTopic('electric')"><h2>Electricity</h2><p>Bijli taar me kaise behti hai?</p></div>
+<button onclick="startQuiz()">Seedha Question Page Pe Jao</button>
+</div>
+
+<div class="page" id="topicPage">
+<button onclick="show('home')">Wapas</button>
+<div class="card" id="topicBox"></div>
+<button onclick="show('chat')">Jarvis se doubt pucho</button>
+<button onclick="startQuiz()">Ab Question Solve Karo</button>
+</div>
+
+<div class="page" id="chat">
+<h1>Jarvis</h1>
+<div id="msgs"><div class="msg">Hello! Science ka doubt pucho, easy style me samjhaunga.</div></div>
+<div class="row"><input id="q" placeholder="Apna doubt likho..."><button onclick="jawab()">Bhejo</button></div>
+</div>
+
+<div class="page" id="quiz">
+<h1>Question Page</h1>
+<p style="text-align:center" id="qno"></p>
+<div class="card"><h2 id="question"></h2><div id="options"></div><p id="feed"></p></div>
+</div>
+
+<div class="page" id="result">
+<h1>Ho Gaya!</h1>
+<div class="card" style="text-align:center"><h2 id="score"></h2><p id="remark"></p></div>
+<button onclick="show('home')">Phir Se Seekho</button>
+<button onclick="logout()">Logout</button>
+<p style="text-align:center">Easy Science - Made by Boss</p>
+</div>
+
+<div class="nav" id="nav" style="display:none">
+<div onclick="show('home')">Home</div>
+<div onclick="show('chat')">Jarvis</div>
+<div onclick="startQuiz()">Question</div>
+</div>
+
+<script>
+const data={
+photo:{t:"Photosynthesis",b:"Paudhe suraj ki roshni, paani aur hawa se apna khana banate hai.",tip:"Topper Tip: 6CO2 + 6H2O = C6H12O6 + 6O2"},
+light:{t:"Light",b:"Light seedhi line me chalti hai. Takra ke wapas aane ko Reflection kehte hai.",tip:"Topper Tip: Diagram bana ke seekho."},
+electric:{t:"Electricity",b:"Bijli taar me aise behti hai jaise paani pipe me. Battery dhakka deti hai, bulb jalta hai.",tip:"Topper Tip: V = I x R yaad kar lo."}
+};
+const quiz=[
+{q:"Paudhe khana kis se banate hai?",o:["Photosynthesis","Reflection","Electricity"],a:0},
+{q:"Sheeshe me chehra kis wajah se dikhta hai?",o:["Photosynthesis","Reflection","Gravity"],a:1},
+{q:"V = I x R kis chapter ka formula hai?",o:["Light","Sound","Electricity"],a:2},
+{q:"Paani ka formula kya hai?",o:["CO2","H2O","O2"],a:1},
+{q:"Suraj se sabse paas grah kaun sa hai?",o:["Prithvi","Mangal","Budh"],a:2}
+];
+let qi=0,score=0;
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active")}
+function login(){let n=document.getElementById("name").value||"Dost";document.getElementById("hello").innerText="Hello "+n+"!";document.getElementById("nav").style.display="flex";show("home")}
+function openTopic(k){let d=data[k];document.getElementById("topicBox").innerHTML="<h2>"+d.t+"</h2><p>"+d.b+"</p><p class='tip'>"+d.tip+"</p>";show("topicPage")}
+function jawab(){let q=document.getElementById("q").value;if(!q)return;let s=q.toLowerCase(),a="Achha doubt hai, jald hi asli Jarvis jud jayega.";if(s.includes("photosynthesis"))a=data.photo.b;if(s.includes("light"))a=data.light.b;if(s.includes("bijli")||s.includes("electric"))a=data.electric.b;document.getElementById("msgs").innerHTML+="<div class='msg me'>"+q+"</div><div class='msg'>"+a+"</div>";document.getElementById("q").value=""}
+function startQuiz(){qi=0;score=0;show("quiz");loadQ()}
+function loadQ(){let d=quiz[qi];document.getElementById("qno").innerText="Question "+(qi+1)+" / "+quiz.length;document.getElementById("question").innerText=d.q;document.getElementById("feed").innerText="";document.getElementById("options").innerHTML=d.o.map((o,i)=>"<button class='opt' onclick='check("+i+")'>"+o+"</button>").join("")}
+function check(i){let d=quiz[qi];if(i==d.a){score++;document.getElementById("feed").innerText="Sahi jawab!"}else{document.getElementById("feed").innerText="Galat. Sahi jawab: "+d.o[d.a]}setTimeout(()=>{qi++;if(qi<quiz.length)loadQ();else{document.getElementById("score").innerText="Tumhara Score: "+score+" / "+quiz.length;document.getElementById("remark").innerText=score>=4?"Topper wala kaam kiya!":score>=3?"Achha hai, thoda aur practice karo.":"Koi baat nahi, topic phir se padho.";show("result")}},1200)}
+function logout(){document.getElementById("nav").style.display="none";show("login")}
+</script>
+</body>
+</html>
